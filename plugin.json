@@ -1,0 +1,15 @@
+{
+  "id": "pullteq-m5e",
+  "name": "ASP Pullteq M-5E",
+  "author": "ClouDSP",
+  "description": "Passive midrange equalizer with a tube make-up stage: two midrange boosts, a midrange dip and gentle tube warmth.",
+  "type": "effect",
+  "tags": ["Equalizer", "Tube", "Passive", "Midrange EQ"],
+  "license": "agpl-3.0",
+  "url": "https://github.com/cloudsp-audio/asp-pullteq-m5e",
+  "version": "1.0.0",
+  "formats": ["vst3", "clap"],
+  "systems": ["win", "mac", "linux"],
+  "architectures": ["x64", "arm64"],
+  "manual": "plugins/devices/pullteq-m5e/manual/manual.md"
+}
