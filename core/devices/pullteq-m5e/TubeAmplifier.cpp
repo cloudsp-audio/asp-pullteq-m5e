@@ -82,11 +82,11 @@ PULLTEQ_M5E_HOT TubeAmplifier::Solution TubeAmplifier::solve(const SampleInputs 
         const DoublePair excess = now.inputError.value / now.inputError.slope; // minus the step
         const DoublePair error = abs(now.inputError.value);
         const PairMask isStraight =
-            splat(lowestStraightSlope * idleSlope_) < now.inputError.slope &
-            now.inputError.slope < splat(highestStraightSlope * idleSlope_) &
-            abs(drive) < splat(straightReachVolts);
+            (splat(lowestStraightSlope * idleSlope_) < now.inputError.slope) &
+            (now.inputError.slope < splat(highestStraightSlope * idleSlope_)) &
+            (abs(drive) < splat(straightReachVolts));
         const PairMask isShort =
-            abs(excess) < splat(lastStepVolts) & (isStraight | error < splat(closeErrorVolts));
+            (abs(excess) < splat(lastStepVolts)) & (isStraight | (error < splat(closeErrorVolts)));
         // Short enough to follow the slopes instead of reading the tables again.
         const Solution latest{select(isShort, drive - excess, drive),
                               followIf(isShort, now.couplingAmps, excess),
@@ -99,7 +99,7 @@ PULLTEQ_M5E_HOT TubeAmplifier::Solution TubeAmplifier::solve(const SampleInputs 
                     select(isOpen, latest.capacitorVolts, solution.capacitorVolts),
                     select(isOpen, latest.followerVolts, solution.followerVolts)};
         const DoublePair next = limitPair(drive - excess, -driveLimitVolts, driveLimitVolts);
-        const PairMask isHeldAtLimit = next <= drive & drive <= next;
+        const PairMask isHeldAtLimit = (next <= drive) & (drive <= next);
         isOpen = isOpen & ~(isShort | isHeldAtLimit);
         if (bitsOf(isOpen) == 0 || round == maxRounds - 1)
             return solution;
@@ -107,10 +107,10 @@ PULLTEQ_M5E_HOT TubeAmplifier::Solution TubeAmplifier::solve(const SampleInputs 
         const PairMask isTooHigh = excess > splat(0.0);
         high = select(isTooHigh, drive, high);
         low = select(isTooHigh, low, drive);
-        PairMask mustHalve = next <= low | high <= next;
+        PairMask mustHalve = (next <= low) | (high <= next);
         if (round >= freeRounds)
-            mustHalve =
-                mustHalve | (error > splat(0.5) * lastError & abs(next) < splat(driveLimitVolts));
+            mustHalve = mustHalve |
+                        ((error > splat(0.5) * lastError) & (abs(next) < splat(driveLimitVolts)));
         drive = select(mustHalve, splat(0.5) * (low + high), next);
         lastError = error;
     }
