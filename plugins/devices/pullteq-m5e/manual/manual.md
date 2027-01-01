@@ -6,6 +6,8 @@ ASP Pullteq M-5E is a free equalizer plugin by ClouDSP. It is a model of a class
 midrange equalizer: a boost for the low mids, a cut you can place almost anywhere in the midrange, a
 boost for the high mids, and a tube stage that adds warmth when you push it.
 
+**Inspired by the Pultec MEQ-5.**
+
 This manual explains every control, gives you some starting points, and answers common questions.
 You do not need to know the original hardware to use it.
 
@@ -825,6 +827,8 @@ each licence, is listed in the plugin under **About > Licences & Credits**.
 ASP Pullteq M-5E is an independent software model. ClouDSP has no connection to any maker of the
 hardware that inspired it, and the plugin is not made, licensed or endorsed by them. The name,
 graphics and code are our own.
+
+Pultec and MEQ-5 are trademarks of their owner, named here only to say which hardware inspired this plugin.
 
 VST is a registered trademark of Steinberg Media Technologies GmbH.
 
