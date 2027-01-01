@@ -435,6 +435,13 @@ At the bottom of the browser:
 - **Delete** deletes the loaded preset, after asking. The file goes to the Recycle Bin (Windows)
   or the Trash (macOS).
 
+### Presets in your DAW's own menu
+
+Some DAWs also list the factory presets in their own preset menu, above the plugin window. In FL
+Studio this works with the VST3 version only, because FL Studio does not read presets from CLAP
+plugins. If the menu is empty, load the VST3 version instead. The preset browser inside the plugin
+works the same in both.
+
 ### What a preset holds
 
 A preset holds the six equalizer controls, the In/Out switch, the In and Out trims, Link and Mix.

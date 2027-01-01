@@ -11,6 +11,10 @@ if(NOT EXISTS "${JUCE_DIR}/CMakeLists.txt")
     message(FATAL_ERROR "JUCE was not found. Set the JUCE_DIR environment variable or -DJUCE_DIR=<path>.")
 endif()
 
+# OversampledDevice prepares every factor up to this cap, and the device refuses internal rates
+# above 12.288 MHz, which 16x would exceed at 384 kHz.
+set(ANALOG_MAX_OVERSAMPLING 4)
+
 # The repository that holds core/components and plugins/common/ (this one, or the framework
 # submodule of a published plugin, whose top-level CMakeLists.txt sets these two paths).
 if(NOT DEFINED ANALOG_FRAMEWORK_DIR)
